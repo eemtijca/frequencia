@@ -16,7 +16,7 @@ O projeto tem particularidades que impedem copiar o FrequenciApp sem adaptação
 - Automatizar a classificação e a validação de pull requests com `labeler.yml` e `etiquetas.yml`, incluindo o check `validar`.
 - Cobrir qualidade, ciclo completo, empacotamento, Compose, CodeQL e publicação em workflows separados.
 - Proteger a `main` com rulesets de qualidade, revisão e tags: pull request obrigatório, checks verdes, revisão de CODEOWNERS, conversas resolvidas, squash e tags `v*` imutáveis.
-- Usar Dependabot para pip, pre-commit, GitHub Actions, Docker e Docker Compose. Versões menores e correções entram agrupadas por domínio; versões maiores ficam individuais. Security updates ficam ativados e têm prioridade, uma decisão consciente que diverge do FrequenciApp.
+- Usar Dependabot para pip, pre-commit, GitHub Actions, Docker e Docker Compose. Versões menores e correções entram em um único grupo mensal por ecossistema, com limite de PRs abertos por entrada; versões maiores ficam individuais. Security updates ficam ativados e têm prioridade, uma decisão consciente que diverge do FrequenciApp.
 - Publicar wheel, sdist e imagem de runtime no GHCR em release estável, com ambiente `release` restrito a tags `v*`.
 - Validar o caminho Docker no CI, incluindo o ciclo completo com MLflow em containers separados.
 - Gerar e conferir o dicionário de features a partir do catálogo, eliminando a promessa de um script que não existia.
