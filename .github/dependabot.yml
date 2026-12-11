@@ -1,19 +1,18 @@
 # Atualizações de dependências pelo Dependabot.
-# Versões menores e correções entram agrupadas por domínio; versões maiores
-# ficam individuais para revisão com a ADR-007 e o smoke completo.
-# Atualizações de segurança não usam grupo nem cooldown e devem ser tratadas
-# com prioridade.
+# Versões menores e correções entram em um único grupo mensal por
+# ecossistema; versões maiores ficam individuais para revisão com a ADR-007
+# e o smoke completo. Atualizações de segurança não usam cooldown e devem
+# ser tratadas com prioridade.
 
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/Fortaleza
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     versioning-strategy: increase
     commit-message:
       prefix: deps
@@ -32,53 +31,9 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 3
     groups:
-      python-dev:
+      python:
         patterns:
-          - pytest
-          - hypothesis
-          - ruff
-          - mypy
-          - pre-commit
-          - hatchling
-          - build
-        update-types:
-          - minor
-          - patch
-      python-dados:
-        patterns:
-          - polars
-          - pandas
-          - pyarrow
-          - numpy
-          - scipy
-          - pandera
-        update-types:
-          - minor
-          - patch
-      python-modelagem:
-        patterns:
-          - scikit-learn
-          - lightgbm
-          - xgboost
-          - catboost
-          - optuna
-          - mlflow
-          - dvc
-          - onnx
-          - skl2onnx
-          - onnxmltools
-          - m2cgen
-        update-types:
-          - minor
-          - patch
-      python-produto:
-        patterns:
-          - typer
-          - rich
-          - streamlit
-          - presidio-analyzer
-          - pyyaml
-          - packaging
+          - "*"
         update-types:
           - minor
           - patch
@@ -86,8 +41,7 @@ updates:
   - package-ecosystem: pre-commit
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/Fortaleza
     open-pull-requests-limit: 2
@@ -109,11 +63,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/Fortaleza
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 1
     commit-message:
       prefix: deps
     labels:
@@ -136,11 +89,10 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/Fortaleza
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 1
     commit-message:
       prefix: deps
     labels:
@@ -167,11 +119,10 @@ updates:
   - package-ecosystem: docker-compose
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/Fortaleza
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 1
     commit-message:
       prefix: deps
     labels:

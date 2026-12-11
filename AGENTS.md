@@ -127,7 +127,7 @@ git rebase -i --autosquash
 ## Dependabot
 
 - O Dependabot cobre pip, pre-commit, GitHub Actions, Docker e Docker Compose.
-- Versões menores e correções entram agrupadas por domínio; versões maiores ficam individuais.
+- Versões menores e correções entram em um único grupo mensal por ecossistema; versões maiores ficam individuais.
 - Atualizações de segurança são individuais e têm prioridade alta na triagem.
 - Aumentos de versão maior de dependências de runtime exigem ADR-007, smoke completo e revisão. O Dependabot propõe; a decisão é humana.
 - `pyproject.toml` mantém versões exatas. Não relaxe um pin para resolver conflito sem decisão registrada.
