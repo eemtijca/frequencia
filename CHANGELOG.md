@@ -39,6 +39,10 @@ Enquanto a primeira versão pública não é lançada, a versão do projeto perm
 - Teste lento de qualidade no perfil `padrao` (`tests/exportacao/test_qualidade.py`), exigido no CI e disponível em `make qualidade` e `make venv-qualidade`.
 - Teste que confere, contra a árvore da CLI, todo comando `frequencia` citado em blocos bash da documentação.
 
+### Alterado
+
+- Dependências fixadas atualizadas em lote consolidado a partir dos PRs do Dependabot: polars 2.2.0, pandas 3.1.2, pandera 0.36.0, pyarrow 26.0.1, optuna 5.1.0, typer 0.29.3, pyyaml 6.0.4, packaging 26.4, hypothesis 6.170.17, ruff e ruff-pre-commit 0.17.6 e codeql-action v4. O major do pyarrow foi viabilizado pelo MLflow 3.18 e ficou registrado na ADR-025.
+
 ### Corrigido
 
 - O MLflow rastreava apenas o LightGBM da etapa de treino, que não é publicado nem usado depois. O ciclo passa a registrar uma run do artefato publicado (métricas de teste e de partida a frio, gates, `modelo.js` e manifesto), e a avaliação compara o publicado com esse modelo de referência.
